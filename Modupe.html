@@ -1,0 +1,2192 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modupe Oluyemi Hearty Foundation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Nunito+Sans:wght@300;400;600;700&family=Bebas+Neue&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --amber: #0beed7;
+            --amber-light: #0edeed;
+            --terracotta: #0ec1bb;
+            --forest: #056af7;
+            --forest-light: #2D7A42;
+            --cream: #FAF5ED;
+            --warm-white: #FFFDF8;
+            --charcoal: #000000;
+            --text: #09e6c1;
+            --gold: #9bd417;
+        }
+
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Mono', monospace;
+            background: var(--warm-white);
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        /* ─── AFRICAN PATTERN SVG ─── */
+        .pattern-border {
+            width: 100%;
+            height: 18px;
+            background-image: repeating-linear-gradient(90deg,
+                    var(--amber) 0px, var(--amber) 18px,
+                    var(--forest-light) 18px, var(--terracotta) 36px,
+                    var(--forest) 36px, var(--forest) 54px,
+                    var(--gold) 54px, var(--gold) 72px);
+        }
+
+        /* ─── NAV ─── */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 5%;
+            height: 72px;
+            background: rgba(26, 18, 8, 0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 3px solid var(--amber);
+            transition: all 0.3s;
+        }
+
+        nav.scrolled {
+            height: 60px;
+            background: rgba(26, 18, 8, 0.99);
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .nav-logo img {
+            height: 60px;
+            width: 60px;
+            border-radius: 50%;
+            border: 2px solid var(--amber);
+            object-fit: cover;
+        }
+
+        .nav-logo span {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            color: var(--amber-light);
+            letter-spacing: 0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 36px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #D9C5A0;
+            text-decoration: none;
+            position: relative;
+            padding-bottom: 4px;
+            transition: color 0.3s;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--amber);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--amber-light);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            background: var(--amber);
+            color: var(--charcoal) !important;
+            padding: 8px 20px !important;
+            border-radius: 3px;
+            font-weight: 700 !important;
+            transition: background 0.3s, transform 0.2s !important;
+        }
+
+        .nav-cta:hover {
+            background: var(--amber-light) !important;
+            transform: translateY(-2px);
+        }
+
+        .nav-cta::after {
+            display: none !important;
+        }
+
+        /* Hamburger */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: var(--amber);
+            transition: 0.3s;
+        }
+
+        /* ─── HERO ─── */
+        #hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            background: var(--charcoal);
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background-image:
+                radial-gradient(ellipse at 20% 50%, rgba(232, 130, 12, 0.18) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 20%, rgba(193, 68, 14, 0.12) 0%, transparent 50%),
+                radial-gradient(ellipse at 60% 80%, rgba(29, 92, 48, 0.15) 0%, transparent 50%);
+        }
+
+        .hero-grid {
+            position: absolute;
+            inset: 0;
+            opacity: 0.06;
+            background-image: linear-gradient(rgba(232, 130, 12, 0.5) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(232, 130, 12, 0.5) 1px, transparent 1px);
+            background-size: 60px 60px;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            padding: 120px 8% 80px;
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(232, 130, 12, 0.15);
+            border: 1px solid rgba(232, 130, 12, 0.4);
+            color: var(--amber-light);
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            padding: 8px 18px;
+            border-radius: 100px;
+            margin-bottom: 32px;
+            animation: fadeDown 0.8s ease both;
+        }
+
+        .hero-badge span {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--amber);
+            display: block;
+            animation: pulse 1.5s infinite;
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.6rem, 5.5vw, 5rem);
+            font-weight: 900;
+            line-height: 1.1;
+            color: var(--cream);
+            margin-bottom: 28px;
+            animation: fadeUp 0.9s 0.2s ease both;
+        }
+
+        .hero-title em {
+            font-style: italic;
+            color: var(--amber-light);
+            display: block;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1rem, 1.5vw, 1.2rem);
+            font-weight: 300;
+            color: #C4B39A;
+            max-width: 580px;
+            line-height: 1.75;
+            margin-bottom: 48px;
+            animation: fadeUp 0.9s 0.35s ease both;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            animation: fadeUp 0.9s 0.5s ease both;
+        }
+
+        .btn-primary {
+            background: var(--amber);
+            color: var(--charcoal);
+            font-weight: 700;
+            font-size: 0.85rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            text-decoration: none;
+            padding: 16px 36px;
+            border-radius: 4px;
+            transition: all 0.3s;
+            box-shadow: 0 8px 30px rgba(232, 130, 12, 0.4);
+        }
+
+        .btn-primary:hover {
+            background: var(--amber-light);
+            transform: translateY(-3px);
+            box-shadow: 0 14px 40px rgba(232, 130, 12, 0.5);
+        }
+
+        .btn-secondary {
+            border: 2px solid rgba(250, 245, 237, 0.3);
+            color: var(--cream);
+            font-weight: 600;
+            font-size: 0.85rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            text-decoration: none;
+            padding: 14px 34px;
+            border-radius: 4px;
+            transition: all 0.3s;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--amber);
+            color: var(--amber-light);
+            transform: translateY(-3px);
+        }
+
+        .hero-scroll {
+            position: absolute;
+            bottom: 36px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            color: #7A6850;
+            font-size: 0.65rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            animation: fadeUp 1s 1s ease both;
+        }
+
+        .scroll-line {
+            width: 1px;
+            height: 50px;
+            background: linear-gradient(var(--amber), transparent);
+            animation: scrollLine 2s infinite;
+        }
+
+        /* ─── SECTION COMMONS ─── */
+        section {
+            padding: 100px 8%;
+        }
+
+        .section-tag {
+            font-size: 0.65rem;
+            font-weight: 700;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--amber);
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 3.5vw, 3rem);
+            font-weight: 900;
+            line-height: 1.15;
+            color: var(--charcoal);
+            margin-bottom: 20px;
+        }
+
+        .section-title.light {
+            color: var(--cream);
+        }
+
+        .section-line {
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--amber), var(--terracotta));
+            margin-bottom: 28px;
+            border-radius: 2px;
+        }
+
+        /* ─── ABOUT ─── */
+        #about {
+            background: var(--cream);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .about-image-wrap {
+            position: relative;
+        }
+
+        .about-frame {
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .about-frame::before {
+            content: '';
+            position: absolute;
+            top: -16px;
+            left: -16px;
+            width: 100%;
+            height: 100%;
+            border: 3px solid var(--amber);
+            border-radius: 8px;
+            z-index: 0;
+        }
+
+        .about-frame img {
+            width: 100%;
+            height: 440px;
+            object-fit: cover;
+            border-radius: 8px;
+            position: relative;
+            z-index: 1;
+            display: block;
+        }
+
+        .founder-badge {
+            position: absolute;
+            bottom: -20px;
+            right: -20px;
+            z-index: 10;
+            background: var(--forest);
+            color: var(--cream);
+            padding: 16px 22px;
+            border-radius: 6px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            line-height: 1.4;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+            border-left: 4px solid var(--amber);
+        }
+
+        .founder-badge strong {
+            display: block;
+            font-size: 1rem;
+            color: var(--amber-light);
+        }
+
+        .about-text p {
+            font-size: 1.05rem;
+            line-height: 1.85;
+            color: #4A3820;
+            margin-bottom: 20px;
+        }
+
+        .about-text strong {
+            color: var(--terracotta);
+        }
+
+        .mission-list {
+            list-style: none;
+            margin-top: 28px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .mission-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            font-size: 0.95rem;
+            color: #3D2910;
+            font-weight: 600;
+        }
+
+        .mission-list li::before {
+            content: '◆';
+            color: var(--amber);
+            flex-shrink: 0;
+            font-size: 0.6rem;
+            margin-top: 5px;
+        }
+
+        /* ─── STATS ─── */
+        #stats {
+            background: var(--charcoal);
+            padding: 80px 8%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #stats::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: repeating-linear-gradient(45deg,
+                    rgba(232, 130, 12, 0.03) 0, rgba(232, 130, 12, 0.03) 2px,
+                    transparent 2px, transparent 12px);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2px;
+            max-width: 1200px;
+            margin: 0 auto;
+            border: 1px solid rgba(232, 130, 12, 0.2);
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 52px 32px;
+            text-align: center;
+            border-right: 1px solid rgba(232, 130, 12, 0.15);
+            transition: background 0.3s;
+        }
+
+        .stat-card:last-child {
+            border-right: none;
+        }
+
+        .stat-card:hover {
+            background: rgba(232, 130, 12, 0.06);
+        }
+
+        .stat-number {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 5rem;
+            color: var(--amber-light);
+            line-height: 1;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: #8A7560;
+            margin-top: 10px;
+            display: block;
+        }
+
+        /* ─── SERVICES ─── */
+        #services {
+            background: var(--warm-white);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 32px;
+            max-width: 1200px;
+            margin: 60px auto 0;
+        }
+
+        .service-card {
+            background: var(--cream);
+            border-radius: 8px;
+            overflow: hidden;
+            position: relative;
+            transition: transform 0.4s, box-shadow 0.4s;
+            border: 1px solid rgba(232, 130, 12, 0.1);
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.12);
+        }
+
+        .service-img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+            display: block;
+            filter: brightness(0.95);
+            transition: filter 0.4s;
+        }
+
+        .service-card:hover .service-img {
+            filter: brightness(1);
+        }
+
+        .service-tag-bar {
+            height: 4px;
+            background: linear-gradient(90deg, var(--amber), var(--terracotta));
+        }
+
+        .service-body {
+            padding: 28px 30px 32px;
+        }
+
+        .service-icon {
+            width: 44px;
+            height: 44px;
+            background: var(--amber);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            margin-bottom: 16px;
+            box-shadow: 0 4px 14px rgba(232, 130, 12, 0.3);
+        }
+
+        .service-body h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--charcoal);
+            margin-bottom: 10px;
+        }
+
+        .service-body p {
+            font-size: 0.95rem;
+            color: #5A4530;
+            line-height: 1.7;
+        }
+
+        /* ─── GALLERY ─── */
+        #gallery {
+            background: var(--charcoal);
+            padding: 100px 8%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .gallery-header {
+            max-width: 1200px;
+            margin: 0 auto 56px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .gallery-intro {
+            font-size: 1rem;
+            color: #A08060;
+            line-height: 1.7;
+            max-width: 500px;
+        }
+
+        .gallery-masonry {
+            max-width: 1200px;
+            margin: 0 auto;
+            columns: 3;
+            column-gap: 16px;
+        }
+
+        .gallery-item {
+            break-inside: avoid;
+            margin-bottom: 16px;
+            position: relative;
+            overflow: hidden;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            display: block;
+            border-radius: 6px;
+            transition: transform 0.5s, filter 0.4s;
+            filter: brightness(0.85) saturate(1.1);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+            filter: brightness(1) saturate(1.2);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(8, 61, 105, 0.85) 0%, transparent 60%);
+            opacity: 0;
+            transition: opacity 0.4s;
+            border-radius: 6px;
+            display: flex;
+            align-items: flex-end;
+            padding: 20px;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-caption {
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--amber-light);
+        }
+
+        /* Lightbox */
+        .lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 9000;
+            background: rgba(10, 6, 2, 0.96);
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lightbox.open {
+            display: flex;
+        }
+
+        .lightbox img {
+            max-width: 90vw;
+            max-height: 85vh;
+            border-radius: 6px;
+            border: 1px solid rgba(232, 130, 12, 0.3);
+            object-fit: contain;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 24px;
+            right: 32px;
+            color: var(--amber-light);
+            font-size: 2rem;
+            cursor: pointer;
+            font-weight: 300;
+            line-height: 1;
+            transition: color 0.2s;
+        }
+
+        .lightbox-close:hover {
+            color: #fff;
+        }
+
+        /* ─── VOLUNTEERS ─── */
+        #volunteers {
+            background: var(--forest);
+            padding: 100px 8%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #volunteers::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: repeating-linear-gradient(-45deg,
+                    rgba(250, 245, 237, 0.03) 0, rgba(250, 245, 237, 0.03) 2px,
+                    transparent 2px, transparent 14px);
+        }
+
+        .vol-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .vol-text p {
+            font-size: 1.05rem;
+            color: #A8C9B0;
+            line-height: 1.85;
+            margin-bottom: 20px;
+        }
+
+        .vol-cards {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .vol-card {
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(250, 245, 237, 0.1);
+            border-radius: 8px;
+            padding: 24px 20px;
+            transition: background 0.3s, transform 0.3s;
+        }
+
+        .vol-card:hover {
+            background: rgba(255, 255, 255, 0.12);
+            transform: translateY(-4px);
+        }
+
+        .vol-card-icon {
+            font-size: 1.8rem;
+            margin-bottom: 12px;
+        }
+
+        .vol-card h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.05rem;
+            color: var(--cream);
+            margin-bottom: 8px;
+        }
+
+        .vol-card p {
+            font-size: 0.85rem;
+            color: #88AA92;
+            line-height: 1.6;
+        }
+
+        /* ─── PARTNER ─── */
+        #partner {
+            background: var(--cream);
+            padding: 80px 8%;
+        }
+
+        .partner-inner {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 60px;
+            flex-wrap: wrap;
+        }
+
+        .partner-text {
+            flex: 1;
+            min-width: 260px;
+        }
+
+        .partner-text p {
+            font-size: 1rem;
+            color: #4A3820;
+            line-height: 1.8;
+        }
+
+        .partner-logo-box {
+            flex-shrink: 0;
+            text-align: center;
+            background: var(--warm-white);
+            border: 2px solid rgba(193, 68, 14, 0.2);
+            border-radius: 12px;
+            padding: 30px 40px;
+        }
+
+        .partner-logo-box .partner-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--terracotta);
+            margin-top: 12px;
+            max-width: 200px;
+        }
+
+        .ribbon {
+            width: 64px;
+            height: 64px;
+            background: var(--terracotta);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+            font-size: 1.8rem;
+            color: #fff;
+            box-shadow: 0 6px 20px rgba(193, 68, 14, 0.35);
+        }
+
+        /* ─── CONTACT ─── */
+        #contact {
+            background: var(--charcoal);
+            padding: 100px 8%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #contact::after {
+            content: 'EI';
+            position: absolute;
+            right: 5%;
+            bottom: -60px;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 22rem;
+            color: rgba(232, 130, 12, 0.03);
+            line-height: 1;
+            user-select: none;
+        }
+
+        .contact-grid {
+            max-width: 1200px;
+            margin: 60px auto 0;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 36px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 18px;
+        }
+
+        .contact-icon {
+            width: 48px;
+            height: 48px;
+            flex-shrink: 0;
+            background: rgba(232, 130, 12, 0.12);
+            border: 1px solid rgba(232, 130, 12, 0.3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            margin-top: 4px;
+        }
+
+        .contact-item h4 {
+            font-size: 0.65rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--amber);
+            margin-bottom: 6px;
+        }
+
+        .contact-item p,
+        .contact-item a {
+            font-size: 1rem;
+            color: #C4B39A;
+            line-height: 1.6;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .contact-item a:hover {
+            color: var(--amber-light);
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group label {
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #7A6850;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(232, 130, 12, 0.2);
+            border-radius: 4px;
+            color: var(--cream);
+            font-family: 'Nunito Sans', sans-serif;
+            font-size: 0.95rem;
+            padding: 14px 18px;
+            outline: none;
+            transition: border 0.3s;
+            resize: none;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: var(--amber);
+            background: rgba(232, 130, 12, 0.05);
+        }
+
+        .form-group textarea {
+            height: 130px;
+        }
+
+        .btn-form {
+            background: var(--amber);
+            color: var(--charcoal);
+            font-family: 'Nunito Sans', sans-serif;
+            font-weight: 700;
+            font-size: 0.85rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            border: none;
+            padding: 16px 36px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 6px 20px rgba(232, 130, 12, 0.35);
+            align-self: flex-start;
+        }
+
+        .btn-form:hover {
+            background: var(--amber-light);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 28px rgba(232, 130, 12, 0.45);
+        }
+
+        /* ─── FOOTER ─── */
+        footer {
+            background: #0D0A04;
+            padding: 60px 8% 30px;
+            border-top: 1px solid rgba(232, 130, 12, 0.15);
+        }
+
+        .footer-top {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 40px;
+            padding-bottom: 40px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+            margin-bottom: 28px;
+        }
+
+        .footer-brand img {
+            height: 48px;
+            width: 48px;
+            border-radius: 50%;
+            border: 2px solid var(--amber);
+            margin-bottom: 14px;
+        }
+
+        .footer-brand p {
+            font-size: 0.9rem;
+            color: #6A5840;
+            line-height: 1.7;
+            max-width: 280px;
+        }
+
+        .footer-brand .brand-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            color: var(--amber-light);
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .footer-links h4 {
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--amber);
+            margin-bottom: 16px;
+        }
+
+        .footer-links ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .footer-links ul a {
+            color: #6A5840;
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .footer-links ul a:hover {
+            color: var(--amber-light);
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .footer-bottom p {
+            font-size: 0.78rem;
+            color: #4A3820;
+        }
+
+        .footer-bottom a {
+            color: var(--amber);
+            text-decoration: none;
+        }
+
+        .whatsapp-btn {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            z-index: 900;
+            width: 56px;
+            height: 56px;
+            background: #25D366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 24px rgba(37, 211, 102, 0.4);
+            text-decoration: none;
+            font-size: 1.6rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .whatsapp-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 10px 32px rgba(37, 211, 102, 0.55);
+        }
+
+        /* ─── ANIMATIONS ─── */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(28px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeDown {
+            from {
+                opacity: 0;
+                transform: translateY(-16px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 0.5;
+                transform: scale(0.7);
+            }
+        }
+
+        @keyframes scrollLine {
+            0% {
+                transform: scaleY(0);
+                transform-origin: top;
+            }
+
+            50% {
+                transform: scaleY(1);
+                transform-origin: top;
+            }
+
+            51% {
+                transform: scaleY(1);
+                transform-origin: bottom;
+            }
+
+            100% {
+                transform: scaleY(0);
+                transform-origin: bottom;
+            }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(-40px);
+            transition: opacity 0.9s ease, transform 0.9s ease;
+        }
+
+        .reveal-left.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .reveal-right {
+            opacity: 0;
+            transform: translateX(40px);
+            transition: opacity 0.9s ease, transform 0.9s ease;
+        }
+
+        .reveal-right.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* ─── MOBILE ─── */
+        @media (max-width: 900px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: fixed;
+                top: 72px;
+                left: 0;
+                width: 100%;
+                background: var(--charcoal);
+                padding: 28px;
+                gap: 20px;
+                border-top: 1px solid rgba(232, 130, 12, 0.2);
+            }
+
+            .nav-links.open {
+                display: flex;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .about-grid,
+            .vol-inner,
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .gallery-masonry {
+                columns: 2;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .about-frame::before {
+                display: none;
+            }
+
+            .founder-badge {
+                position: static;
+                margin-top: 16px;
+            }
+        }
+
+        @media (max-width: 540px) {
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .gallery-masonry {
+                columns: 1;
+            }
+
+            nav {
+                padding: 0 6%;
+            }
+
+            section {
+                padding: 70px 6%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAV -->
+    <nav id="navbar">
+        <a href="#hero" class="nav-logo">
+            <img src="Mod Logo.jpg" alt="Logo" onerror="this.style.display='none'">
+            <span>Modupe Oluyemi Hearty Foundation</span>
+        </a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#about">About</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#volunteers">Testimonials</a></li>
+            <li><a href="#contact" class="nav-cta">Get Involved</a></li>
+        </ul>
+        <div class="hamburger" id="hamburger" onclick="toggleNav()">
+            <span></span><span></span><span></span>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section id="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-grid"></div>
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span></span> Less-Privilege Encouragement Initiative
+            </div>
+            <h1 class="hero-title">
+                Helping People,<br>
+                <em>touching lives</em>
+
+            </h1>
+            <p class="hero-subtitle">
+                To provide humanitarian support and improve the quality
+                of life for vulnerable individuals and communities through
+                education, healthcare assistance, empowerment programs, and
+                social welfare initiatives.
+            </p>
+            <div class="hero-buttons">
+                <a href="#services" class="btn-primary">Our Programs</a>
+                <a href="#contact" class="btn-secondary">Join Our Mission</a>
+            </div>
+        </div>
+        <div class="hero-scroll">
+            <div class="scroll-line"></div>
+            Scroll
+        </div>
+    </section>
+
+    <div class="pattern-border"></div>
+
+    <!-- ABOUT -->
+    <section id="about">
+        <div class="about-grid">
+            <div class="about-image-wrap reveal-left">
+                <div class="about-frame">
+                    <img src="Modupe CEO.jpg" alt="Mrs. Modupe Oluyemi Ige"
+                        onerror="this.src='https://placehold.co/600x440/1D5C30/FAF5ED?text=Dr+Rotimi+Akinlesi'">
+                </div>
+                <div class="founder-badge">
+                    <strong>Mrs. Modupe Oluyemi Ige</strong>
+                    <span style="font-size:0.7rem;color:#A8C9B0;">Executive Director</span>
+                </div>
+            </div>
+
+            <div class="about-text reveal-right">
+                <span class="section-tag">About Us</span>
+                <h2 class="section-title">A Divine Vision for<br>Nigeria's Children</h2>
+                <div class="section-line"></div>
+                <p>
+                    <strong>Less Privileged Children Encouragement Initiative</strong> is a divine vision and
+                    humanitarian organization dedicated to improving the lives of children and communities —
+                    regardless of color, race, gender, or religious affiliation.
+                </p>
+                <p>
+                    Our primary focus is children from rural communities. We are committed to
+                    <strong>giving scholarships to out-of-school children</strong>, protecting their rights,
+                    and creating opportunities for them to thrive. We believe every child deserves a fair
+                    chance to be <strong>healthy, educated, protected, and included.</strong>
+                </p>
+                <p>We work tirelessly to make that vision a reality.</p>
+                <ul class="mission-list">
+                    <li>Empowering children through scholarships, books & education materials</li>
+                    <li>Sandal & school uniform support for underprivileged pupils</li>
+                    <li>Training on NGO Start-up via EI Academy</li>
+                    <li>Sandal Trips and Village Outreaches</li>
+                    <li>Annual Charity Lecture & Easter Bible Quiz</li>
+                    <li>Volunteers Hangout & Community Engagement</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATS -->
+    <section id="stats">
+        <div class="stats-grid">
+            <div class="stat-card reveal">
+                <span class="stat-number" data-target="52967">0</span>
+                <span class="stat-label">Indigent Children Helped</span>
+            </div>
+            <div class="stat-card reveal">
+                <span class="stat-number" data-target="230">0</span><span class="stat-number"
+                    style="font-size:2.5rem; vertical-align:super; color:var(--amber);">+</span>
+                <span class="stat-label">Trained at EI Academy</span>
+            </div>
+            <div class="stat-card reveal">
+                <span class="stat-number" data-target="13">0</span><span class="stat-number"
+                    style="font-size:2.5rem; vertical-align:super; color:var(--amber);">+</span>
+                <span class="stat-label">Charity Lectures Hosted</span>
+            </div>
+            <div class="stat-card reveal">
+                <span class="stat-number" data-target="15">0</span><span class="stat-number"
+                    style="font-size:2.5rem; vertical-align:super; color:var(--amber);">+</span>
+                <span class="stat-label">Years of Experience</span>
+            </div>
+        </div>
+    </section>
+
+    <div class="pattern-border"></div>
+
+    <!-- SERVICES -->
+    <section id="services">
+        <div style="max-width:1200px;margin:0 auto;">
+            <span class="section-tag reveal">What We Do</span>
+            <h2 class="section-title reveal">Our Programs &amp; Services</h2>
+            <div class="section-line reveal"></div>
+        </div>
+
+        <div class="services-grid">
+
+            <div class="service-card reveal">
+                <img src="https://encouragementinitiative.org/wp-content/uploads/2025/09/ss-out.jpg"
+                    alt="Sickle Cell Awareness" class="service-img"
+                    onerror="this.src='https://placehold.co/600x240/C1440E/FAF5ED?text=Sickle+Cell+Awareness'">
+                <div class="service-tag-bar"></div>
+                <div class="service-body">
+                    <div class="service-icon">🩸</div>
+                    <h3>Sickle Cell Awareness</h3>
+                    <p>Every 19th of June is World Sickle Cell Day. EI celebrates annually in conjunction with the
+                        <strong>Kayode Fowowe Sickle Cell Foundation (KFSCF)</strong>, raising awareness and supporting
+                        affected children in our communities.
+                    </p>
+                </div>
+            </div>
+
+            <div class="service-card reveal">
+                <img src="https://encouragementinitiative.org/wp-content/uploads/2025/09/DRA_outreach.jpg"
+                    alt="Community Outreach" class="service-img"
+                    onerror="this.src='https://placehold.co/600x240/1D5C30/FAF5ED?text=Community+Outreach'">
+                <div class="service-tag-bar"
+                    style="background:linear-gradient(90deg, var(--forest), var(--forest-light))"></div>
+                <div class="service-body">
+                    <div class="service-icon" style="background:var(--forest);">🤝</div>
+                    <h3>Community Outreach</h3>
+                    <p>We do all we can in our capacity to reach out to underserved communities — giving out palliatives
+                        to help cushion the effect of economic hardship on the most vulnerable families.</p>
+                </div>
+            </div>
+
+            <div class="service-card reveal">
+                <img src="https://encouragementinitiative.org/wp-content/uploads/2025/09/ei_acad.jpg" alt="EI Academy"
+                    class="service-img" onerror="this.src='https://placehold.co/600x240/D4A017/FAF5ED?text=EI+Academy'">
+                <div class="service-tag-bar" style="background:linear-gradient(90deg, var(--gold), var(--amber))"></div>
+                <div class="service-body">
+                    <div class="service-icon" style="background:var(--gold);">🎓</div>
+                    <h3>EI Academy</h3>
+                    <p>Training school on NGOs and Sustainable Development. EI trains individuals passionate about
+                        humanitarian services — equipping them in NGO formation, funding, and management to contribute
+                        to the SDGs.</p>
+                </div>
+            </div>
+
+            <div class="service-card reveal">
+                <img src="https://encouragementinitiative.org/wp-content/uploads/2025/09/eiv5.jpg" alt="Sandal Trip"
+                    class="service-img"
+                    onerror="this.src='https://placehold.co/600x240/E8820C/FAF5ED?text=Sandal+Trip'">
+                <div class="service-tag-bar" style="background:linear-gradient(90deg, var(--terracotta), var(--amber))">
+                </div>
+                <div class="service-body">
+                    <div class="service-icon" style="background:var(--terracotta);">👟</div>
+                    <h3>Sandal Trip / Village Outreaches</h3>
+                    <p>EI reaches African children who go to school barefoot, in torn uniforms, or on empty stomachs —
+                        removing the shame, jeers, and taunts from their peers, and giving them dignity in their
+                        education journey.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section id="gallery">
+        <div class="gallery-header reveal">
+            <div>
+                <span class="section-tag" style="color:var(--amber-light);">Moments of Change</span>
+                <h2 class="section-title light">Our Gallery</h2>
+                <div class="section-line"></div>
+            </div>
+            <p class="gallery-intro">
+                Snapshots of hope — real children, real communities, real change. Every image tells the story of a life
+                touched by the Encouragement Initiative.
+            </p>
+        </div>
+
+        <div class="gallery-masonry">
+
+            <div class="gallery-item reveal" onclick="openLightbox(this)">
+                <img src="https://encouragementinitiative.org/wp-content/uploads/2025/09/ss-out.jpg"
+                    alt="Sickle Cell Day Outreach"
+                    onerror="this.src='https://placehold.co/600x400/C1440E/FAF5ED?text=Sickle+Cell+Day'">
+                <div class="gallery-overlay"><span class="gallery-caption">Sickle Cell Day 🩸</span></div>
+            </div>
+
+            <div class="gallery-item reveal" onclick="openLightbox(this)">
+                <img src="https://encouragementinitiative.org/wp-content/uploads/2025/09/eiv5.jpg" alt="Sandal Trip"
+                    onerror="this.src='https://placehold.co/600x500/1D5C30/FAF5ED?text=Sandal+Trip'">
+                <div class="gallery-overlay"><span class="gallery-caption">Sandal Trip 👟</span></div>
+            </div>
+
+            <div class="gallery-item reveal" onclick="openLightbox(this)">
+                <img src="https://encouragementinitiative.org/wp-content/uploads/2025/09/ei_acad.jpg" alt="EI Academy"
+                    onerror="this.src='https://placehold.co/600x380/D4A017/FAF5ED?text=EI+Academy'">
+                <div class="gallery-overlay"><span class="gallery-caption">EI Academy 🎓</span></div>
+            </div>
+
+            <div class="gallery-item reveal" onclick="openLightbox(this)">
+                <img src="https://encouragementinitiative.org/wp-content/uploads/2025/09/DRA_outreach.jpg"
+                    alt="Community Outreach"
+                    onerror="this.src='https://placehold.co/600x460/E8820C/FAF5ED?text=Community+Outreach'">
+                <div class="gallery-overlay"><span class="gallery-caption">Community Outreach 🤝</span></div>
+            </div>
+
+            <div class="gallery-item reveal" onclick="openLightbox(this)">
+                <img src="https://encouragementinitiative.org/wp-content/uploads/2025/09/ss-out.jpg" alt="Volunteers"
+                    style="filter:brightness(0.8) sepia(0.2);"
+                    onerror="this.src='https://placehold.co/600x350/2D7A42/FAF5ED?text=Our+Volunteers'">
+                <div class="gallery-overlay"><span class="gallery-caption">Our Volunteers ❤️</span></div>
+            </div>
+
+            <div class="gallery-item reveal" onclick="openLightbox(this)">
+                <img src="https://encouragementinitiative.org/wp-content/uploads/2025/09/eiv5.jpg"
+                    alt="Easter Bible Quiz" style="filter:brightness(0.85) hue-rotate(10deg);"
+                    onerror="this.src='https://placehold.co/600x420/C1440E/FAF5ED?text=Easter+Bible+Quiz'">
+                <div class="gallery-overlay"><span class="gallery-caption">Easter Bible Quiz ✝️</span></div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+        <span class="lightbox-close" onclick="closeLightbox()">✕</span>
+        <img id="lightboxImg" src="" alt="Gallery Image">
+    </div>
+
+    <div class="pattern-border"></div>
+
+    <!-- VOLUNTEERS -->
+    <section id="volunteers">
+        <div class="vol-inner">
+            <div class="vol-text reveal-left">
+                <span class="section-tag" style="color:#A8C9B0;">Our People</span>
+                <h2 class="section-title light">Dedicated<br>Change-Makers</h2>
+                <div class="section-line" style="background:linear-gradient(90deg,#A8C9B0,var(--forest-light))"></div>
+                <p>We have dedicated individuals who give their time, skills, and energy to bring hope to less
+                    privileged children. They mentor, support, and encourage children in rural communities.</p>
+                <p>Our volunteers are not just helpers — they are <strong style="color:var(--cream)">role models and
+                        partners</strong> in shaping brighter futures. With every act of service, they remind our
+                    children they are valued, loved, and capable of achieving their dreams.</p>
+                <a href="#contact" class="btn-primary"
+                    style="display:inline-block;margin-top:8px;text-decoration:none;">Become a Volunteer</a>
+            </div>
+
+            <div class="vol-cards reveal-right">
+                <div class="vol-card">
+                    <div class="vol-card-icon">📚</div>
+                    <h4>Scholarship Support</h4>
+                    <p>Helping out-of-school children access quality education through financial aid.</p>
+                </div>
+                <div class="vol-card">
+                    <div class="vol-card-icon">🌍</div>
+                    <h4>Village Outreach</h4>
+                    <p>Reaching underserved rural communities with essential supplies and mentorship.</p>
+                </div>
+                <div class="vol-card">
+                    <div class="vol-card-icon">🎤</div>
+                    <h4>Charity Lectures</h4>
+                    <p>Hosting annual events to inspire communities and raise awareness for child welfare.</p>
+                </div>
+                <div class="vol-card">
+                    <div class="vol-card-icon">🏫</div>
+                    <h4>EI Academy Alumni</h4>
+                    <p>Changemakers equipped in NGO formation, management, and sustainable development.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PARTNER -->
+    <section id="partner">
+        <div class="partner-inner reveal">
+            <div class="partner-text">
+                <span class="section-tag">Our Partner</span>
+                <h2 class="section-title" style="font-size:2rem;">Collaborating for<br>Healthier Children</h2>
+                <div class="section-line"></div>
+                <p>
+                    EI collaborates with the <strong>Kayode Fowowe Sickle Cell Foundation</strong> to raise awareness on
+                    sickle cell disease every June 19th — World Sickle Cell Day — ensuring that children in our
+                    communities receive screening, education, and support for this critical health challenge.
+                </p>
+            </div>
+            <div class="partner-logo-box">
+                <div class="ribbon">🎗️</div>
+                <p class="partner-name">Kayode Fowowe<br>Sickle Cell Foundation</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+        <div style="max-width:1200px;margin:0 auto;">
+            <span class="section-tag reveal">Get In Touch</span>
+            <h2 class="section-title light reveal">Let's Make the World<br>a Better Place.</h2>
+            <div class="section-line reveal"></div>
+        </div>
+
+        <div class="contact-grid">
+            <div class="contact-info reveal-left">
+                <div class="contact-item">
+                    <div class="contact-icon">📞</div>
+                    <div>
+                        <h4>Phone</h4>
+                        <a href="tel:+2348057071576">+234-08057071576</a>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">📍</div>
+                    <div>
+                        <h4>Location</h4>
+                        <p>19/22 Odutola Street, beside Dalat Super Market,<br>Ijebu Ode, Ogun State, Nigeria.</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">💬</div>
+                    <div>
+                        <h4>WhatsApp</h4>
+                        <a href="https://wa.me/2348057071576" target="_blank">Chat with us on WhatsApp</a>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">🌐</div>
+                    <div>
+                        <h4>Website</h4>
+                        <a href="https://encouragementinitiative.org" target="_blank">encouragementinitiative.org</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FOOTER -->
+            <footer>
+                <div class="footer-top">
+                    <div class="footer-brand">
+                        <img src="https://encouragementinitiative.org/wp-content/uploads/2025/09/EI-Logo-200x200.jpg"
+                            alt="EI Logo" onerror="this.style.display='none'">
+                        <span class="brand-name">Encouragement Initiative</span>
+                        <p>A child-focused humanitarian organization bringing hope, education, and dignity to less
+                            privileged
+                            children across Nigeria.</p>
+                    </div>
+                    <div class="footer-links">
+                        <h4>Navigate</h4>
+                        <ul>
+                            <li><a href="#about">About Us</a></li>
+                            <li><a href="#services">Our Services</a></li>
+                            <li><a href="#gallery">Gallery</a></li>
+                            <li><a href="#volunteers">Volunteers</a></li>
+                            <li><a href="#contact">Contact</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-links">
+                        <h4>Programs</h4>
+                        <ul>
+                            <li><a href="#services">Sickle Cell Awareness</a></li>
+                            <li><a href="#services">Community Outreach</a></li>
+                            <li><a href="#services">EI Academy</a></li>
+                            <li><a href="#services">Sandal Trip</a></li>
+                            <li><a href="#services">Easter Bible Quiz</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-links">
+                        <h4>Contact</h4>
+                        <ul>
+                            <li><a href="tel:+2348057071576">+234-08032223015</a></li>
+                            <li><a href="#">Adamo, Ikorodu, Lagos State</a></li>
+                            <li><a href="https://wa.me/2348057071576">WhatsApp Us</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p>© Modupe Oluyemi Hearty Foundation. All rights reserved.</p>
+                    <p>Powered by <a href="https://winet.com.ng" target="_blank">FDF Academy</a></p>
+                </div>
+            </footer>
+
+            <!-- WhatsApp Floating Button -->
+            <a href="https://wa.me/2348057071576" class="whatsapp-btn" target="_blank" title="Chat on WhatsApp">💬</a>
+
+            <script>
+                // ─── NAV SCROLL
+                const navbar = document.getElementById('navbar');
+                window.addEventListener('scroll', () => {
+                    navbar.classList.toggle('scrolled', window.scrollY > 60);
+                });
+
+                function toggleNav() {
+                    document.getElementById('navLinks').classList.toggle('open');
+                }
+
+                document.querySelectorAll('.nav-links a').forEach(a => {
+                    a.addEventListener('click', () => {
+                        document.getElementById('navLinks').classList.remove('open');
+                    });
+                });
+
+                // ─── SCROLL REVEAL
+                const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach((entry, i) => {
+                        if (entry.isIntersecting) {
+                            setTimeout(() => entry.target.classList.add('visible'), 80);
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.12 });
+                revealEls.forEach(el => observer.observe(el));
+
+                // ─── COUNTER ANIMATION
+                function animateCounter(el, target, duration) {
+                    let start = 0;
+                    const step = Math.ceil(target / (duration / 16));
+                    const timer = setInterval(() => {
+                        start += step;
+                        if (start >= target) { start = target; clearInterval(timer); }
+                        el.textContent = start.toLocaleString();
+                    }, 16);
+                }
+
+                const statObserver = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            const nums = entry.target.querySelectorAll('.stat-number[data-target]');
+                            nums.forEach(n => animateCounter(n, +n.dataset.target, 1800));
+                            statObserver.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.3 });
+
+                document.querySelectorAll('#stats .stats-grid').forEach(el => statObserver.observe(el));
+
+                // ─── LIGHTBOX
+                function openLightbox(item) {
+                    const img = item.querySelector('img');
+                    document.getElementById('lightboxImg').src = img.src;
+                    document.getElementById('lightbox').classList.add('open');
+                    document.body.style.overflow = 'hidden';
+                }
+
+                function closeLightbox() {
+                    document.getElementById('lightbox').classList.remove('open');
+                    document.body.style.overflow = '';
+                }
+
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape') closeLightbox();
+                });
+
+                // ─── FORM SUBMIT
+                function handleSubmit(e) {
+                    e.preventDefault();
+                    const btn = e.target.querySelector('.btn-form');
+                    btn.textContent = 'Message Sent! ✓';
+                    btn.style.background = 'var(--forest)';
+                    btn.style.color = 'var(--cream)';
+                    btn.disabled = true;
+                    setTimeout(() => {
+                        btn.textContent = 'Send Message →';
+                        btn.style.background = '';
+                        btn.style.color = '';
+                        btn.disabled = false;
+                        e.target.reset();
+                    }, 3000);
+                }
+            </script>
+
+            <!-- ░░ POPUP OVERLAY ░░ -->
+            <div id="ei-popup-overlay" style="
+  display:none; position:fixed; inset:0; z-index:99999;
+  background:rgba(10,4,20,0.88); backdrop-filter:blur(8px);
+  align-items:center; justify-content:center; padding:16px;
+  animation: eiFadeIn 0.4s ease both;
+">
+
+                <style>
+                    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Nunito+Sans:wght@400;600;700;800&display=swap');
+
+                    @keyframes eiFadeIn {
+                        from {
+                            opacity: 0
+                        }
+
+                        to {
+                            opacity: 1
+                        }
+                    }
+
+                    @keyframes eiSlideUp {
+                        from {
+                            opacity: 0;
+                            transform: translateY(40px) scale(0.97)
+                        }
+
+                        to {
+                            opacity: 1;
+                            transform: translateY(0) scale(1)
+                        }
+                    }
+
+                    @keyframes eiPulse {
+
+                        0%,
+                        100% {
+                            box-shadow: 0 0 0 0 rgba(6, 159, 176, 0.45)
+                        }
+
+                        70% {
+                            box-shadow: 0 0 0 12px rgba(9, 71, 215, 0.971)
+                        }
+                    }
+
+                    @keyframes eiShimmer {
+                        0% {
+                            background-position: -400px 0
+                        }
+
+                        100% {
+                            background-position: 400px 0
+                        }
+                    }
+
+                    @keyframes eiCountdown {
+                        from {
+                            stroke-dashoffset: 0
+                        }
+
+                        to {
+                            stroke-dashoffset: 251
+                        }
+                    }
+
+                    @keyframes eiFloat {
+
+                        0%,
+                        100% {
+                            transform: translateY(0)
+                        }
+
+                        50% {
+                            transform: translateY(-5px)
+                        }
+                    }
+
+                    #ei-popup-box {
+                        background: #0D0820;
+                        border: 1px solid rgba(12, 232, 199, 0.559);
+                        border-radius: 16px;
+                        width: 100%;
+                        max-width: 520px;
+                        max-height: 95vh;
+                        overflow-y: auto;
+                        position: relative;
+                        animation: eiSlideUp 0.5s 0.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+                        box-shadow: 0 32px 80px rgba(10, 212, 189, 0.922), 0 0 0 1px rgba(7, 204, 239, 0.962) inset;
+                        scrollbar-width: none;
+                    }
+
+                    #ei-popup-box::-webkit-scrollbar {
+                        display: none;
+                    }
+
+                    /* ── TOP RIBBON ── */
+                    .ei-ribbon {
+                        height: 5px;
+                        background: linear-gradient(90deg, #33bcea, #037bc0, #05e8be, #066af6, #025667, #0a99c0);
+                        background-size: 300% 100%;
+                        animation: eiShimmer 3s linear infinite;
+                        border-radius: 16px 16px 0 0;
+                    }
+
+                    /* ── CLOSE BUTTON ── */
+                    #ei-close {
+                        position: absolute;
+                        top: 14px;
+                        right: 16px;
+                        z-index: 10;
+                        width: 32px;
+                        height: 32px;
+                        background: rgba(255, 255, 255, 0.08);
+                        border: 1px solid rgba(255, 255, 255, 0.12);
+                        border-radius: 50%;
+                        color: #ccc;
+                        font-size: 1rem;
+                        line-height: 1;
+                        cursor: pointer;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        transition: background 0.2s, color 0.2s;
+                        font-family: sans-serif;
+                    }
+
+                    #ei-close:hover {
+                        background: rgba(232, 130, 12, 0.25);
+                        color: #fff;
+                        border-color: var(--amber, #E8820C);
+                    }
+
+                    /* ── FLYER IMAGE ── */
+                    .ei-flyer-wrap {
+                        width: 100%;
+                        padding: 16px 16px 0;
+                    }
+
+                    .ei-flyer-wrap img {
+                        width: 100%;
+                        border-radius: 10px;
+                        display: block;
+                        border: 1px solid rgba(147, 51, 234, 0.3);
+                        box-shadow: 0 8px 30px rgba(147, 51, 234, 0.25);
+                    }
+
+                    /* ── EVENT BADGE ── */
+                    .ei-event-badge {
+                        margin: 14px 16px 0;
+                        background: linear-gradient(135deg, rgba(7, 165, 228, 0.902), rgba(232, 130, 12, 0.1));
+                        border: 1px solid rgba(147, 51, 234, 0.25);
+                        border-radius: 8px;
+                        padding: 10px 14px;
+                        display: flex;
+                        align-items: center;
+                        gap: 10px;
+                    }
+
+                    .ei-badge-dot {
+                        width: 9px;
+                        height: 9px;
+                        border-radius: 50%;
+                        background: #0331e5;
+                        flex-shrink: 0;
+                        animation: eiPulse 1.8s infinite;
+                    }
+
+                    .ei-badge-text {
+                        font-family: 'Nunito Sans', sans-serif;
+                        font-size: 0.72rem;
+                        font-weight: 700;
+                        letter-spacing: 1.5px;
+                        text-transform: uppercase;
+                        color: #12b59c;
+                    }
+
+                    .ei-badge-date {
+                        margin-left: auto;
+                        font-family: 'Nunito Sans', sans-serif;
+                        font-size: 0.68rem;
+                        font-weight: 800;
+                        color: #07e2ee;
+                        white-space: nowrap;
+                    }
+
+                    /* ── CTA HEADING ── */
+                    .ei-cta-head {
+                        padding: 14px 16px 4px;
+                        text-align: center;
+                    }
+
+                    .ei-cta-head h2 {
+                        font-family: 'Playfair Display', serif;
+                        font-size: 1.25rem;
+                        font-weight: 900;
+                        color: #F5EFD6;
+                        line-height: 1.3;
+                        margin-bottom: 4px;
+                    }
+
+                    .ei-cta-head p {
+                        font-family: 'Nunito Sans', sans-serif;
+                        font-size: 0.8rem;
+                        color: #8A7A6A;
+                        line-height: 1.5;
+                    }
+
+                    .ei-cta-head em {
+                        color: #078cea;
+                        font-style: normal;
+                        font-weight: 700;
+                    }
+
+                    /* ── FORM ── */
+                    .ei-form {
+                        padding: 12px 16px 20px;
+                        display: flex;
+                        flex-direction: column;
+                        gap: 10px;
+                    }
+
+                    .ei-field {
+                        display: flex;
+                        flex-direction: column;
+                        gap: 5px;
+                    }
+
+                    .ei-field label {
+                        font-family: 'Nunito Sans', sans-serif;
+                        font-size: 0.62rem;
+                        font-weight: 800;
+                        letter-spacing: 2.5px;
+                        text-transform: uppercase;
+                        color: #6A5A8A;
+                    }
+
+                    .ei-field input {
+                        background: rgba(255, 255, 255, 0.05);
+                        border: 1px solid rgba(147, 51, 234, 0.2);
+                        border-radius: 6px;
+                        color: #F0E8D0;
+                        font-family: 'Nunito Sans', sans-serif;
+                        font-size: 0.9rem;
+                        padding: 11px 14px;
+                        outline: none;
+                        transition: border 0.3s, background 0.3s;
+                        width: 100%;
+                    }
+
+                    .ei-field input::placeholder {
+                        color: #4A3A5A;
+                    }
+
+                    .ei-field input:focus {
+                        border-color: #E8820C;
+                        background: rgba(232, 130, 12, 0.06);
+                    }
+
+                    .ei-submit {
+                        margin-top: 4px;
+                        background: linear-gradient(135deg, #25D366, #128C7E);
+                        color: #fff;
+                        border: none;
+                        font-family: 'Nunito Sans', sans-serif;
+                        font-weight: 800;
+                        font-size: 0.85rem;
+                        letter-spacing: 1.5px;
+                        text-transform: uppercase;
+                        padding: 13px;
+                        border-radius: 8px;
+                        cursor: pointer;
+                        transition: all 0.3s;
+                        box-shadow: 0 6px 20px rgba(37, 211, 102, 0.35);
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        gap: 8px;
+                        width: 100%;
+                    }
+
+                    .ei-submit:hover {
+                        transform: translateY(-2px);
+                        box-shadow: 0 10px 28px rgba(37, 211, 102, 0.5);
+                    }
+
+                    .ei-submit.sent {
+                        background: linear-gradient(135deg, #E8820C, #C1440E);
+                        box-shadow: 0 6px 20px rgba(232, 130, 12, 0.4);
+                    }
+
+                    .ei-skip {
+                        text-align: center;
+                        margin-top: 8px;
+                        font-family: 'Nunito Sans', sans-serif;
+                        font-size: 0.72rem;
+                        color: #4A3A5A;
+                        cursor: pointer;
+                        transition: color 0.2s;
+                    }
+
+                    .ei-skip:hover {
+                        color: #8A7A9A;
+                    }
+
+                    .ei-skip span {
+                        text-decoration: underline;
+                    }
+
+                    /* ── MOBILE ── */
+                    @media (max-width: 540px) {
+                        #ei-popup-box {
+                            border-radius: 12px;
+                        }
+
+                        .ei-cta-head h2 {
+                            font-size: 1.1rem;
+                        }
+                    }
+                </style>
+
+                <div id="ei-popup-box">
+                    <div class="ei-ribbon"></div>
+                    <button id="ei-close" onclick="eiClosePopup()" title="Close">✕</button>
+
+                    <!-- FLYER IMAGE (80% of modal width) -->
+                    <div class="ei-flyer-wrap">
+                        <div style="width:80%;margin:0 auto;">
+                            <img src="Modupe CEO.jpg" alt="Modupe">
+                        </div>
+                    </div>
+
+                    <!-- EVENT BADGE -->
+                    <div class="ei-event-badge">
+                        <div class="ei-badge-dot"></div>
+                        <span class="ei-badge-text">⚡ Upcoming Event</span>
+                        <span class="ei-badge-date">📅 May 9, 2026</span>
+                    </div>
+
+                    <!-- CTA HEADING -->
+                    <div class="ei-cta-head">
+                        <h2>Celebrate <em>Her</em> 🎟️</h2>
+                    </div>
+                </div>
+            </div>
+
+            <script>
+                (function () {
+                    // ── CONFIG ── change this to your WhatsApp number (international, no +)
+                    var EI_WA_NUMBER = '2348057071576';
+
+                    // Show popup after 2.5 seconds on first visit
+                    function eiShowPopup() {
+                        if (!sessionStorage.getItem('ei_popup_shown')) {
+                            setTimeout(function () {
+                                var el = document.getElementById('ei-popup-overlay');
+                                el.style.display = 'flex';
+                                sessionStorage.setItem('ei_popup_shown', '1');
+                            }, 2500);
+                        }
+                    }
+
+                    window.eiClosePopup = function () {
+                        var el = document.getElementById('ei-popup-overlay');
+                        el.style.opacity = '0';
+                        el.style.transition = 'opacity 0.3s';
+                        setTimeout(function () { el.style.display = 'none'; el.style.opacity = ''; }, 320);
+                    };
+
+                    // Close on overlay click (outside box)
+                    document.getElementById('ei-popup-overlay').addEventListener('click', function (e) {
+                        if (e.target === this) eiClosePopup();
+                    });
+
+                    // Close on Escape key
+                    document.addEventListener('keydown', function (e) {
+                        if (e.key === 'Escape') eiClosePopup();
+                    });
+
+                    window.eiSendToWhatsApp = function (e) {
+                        e.preventDefault();
+                        var name = document.getElementById('ei-name').value.trim();
+                        var email = document.getElementById('ei-email').value.trim();
+                        var phone = document.getElementById('ei-phone').value.trim();
+
+                        var message =
+                            '🎟️ *NEW EVENT REGISTRATION*\n' +
+                            '━━━━━━━━━━━━━━━━━━━━━━\n' +
+                            '📋 *14th Annual Charity Lecture & Appreciation Colloquium*\n' +
+                            '📅 Easter Monday, 6th April 2026 | 9:30AM\n' +
+                            '━━━━━━━━━━━━━━━━━━━━━━\n' +
+                            '👤 *Name:* ' + name + '\n' +
+                            '📧 *Email:* ' + email + '\n' +
+                            '📱 *Phone:* ' + phone + '\n' +
+                            '━━━━━━━━━━━━━━━━━━━━━━\n' +
+                            '🌐 Registered via encouragementinitiative.org';
+
+                        var btn = document.getElementById('ei-submit-btn');
+                        btn.classList.add('sent');
+                        btn.innerHTML = '✅ &nbsp;Sending you to WhatsApp...';
+
+                        setTimeout(function () {
+                            window.open(
+                                'https://wa.me/' + EI_WA_NUMBER + '?text=' + encodeURIComponent(message),
+                                '_blank'
+                            );
+                            eiClosePopup();
+                            // Reset after close
+                            setTimeout(function () {
+                                btn.classList.remove('sent');
+                                btn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/><\/svg> Register via WhatsApp';
+                            }, 500);
+                        }, 1200);
+                    };
+
+                    eiShowPopup();
+                })();
+            </script>
+            <!-- ░░ END EI POPUP ░░ -->
+
+</body>
+
+</html>
